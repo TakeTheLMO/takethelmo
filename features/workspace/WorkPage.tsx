@@ -16,12 +16,12 @@ import { Users } from "../user-management/Users";
 import { PersonalFiles } from "./PortalHighlights";
 import { Empty, Panel } from "@/components/ui/DemoUI";
 import { MenuManager } from "../portal-content/MenuManager";
-import { portalContent } from "../portal-content/server";
+import { portalContent, publishedContent } from "../portal-content/server";
 import { PublishedContent } from "../portal-content/PublishedContent";
 export async function WorkPage({ path, query = {} }: { path: string; query?: Record<string, string | string[] | undefined> }) {
   const user = await requireLocalUser(path), section = workspaceSection(path), context = findNavContext(path);
   if ((section === "users" || section === "menus") && !user.canSwitchRole) redirect("/mypage");
-  const document = path.startsWith("/management") ? null : await (await portalContent()).published(path);
+  const document = path.startsWith("/management") ? null : await publishedContent(path);
   const value = (key: string) => typeof query[key] === "string" ? query[key] as string : undefined;
   let content;
   switch (section) {

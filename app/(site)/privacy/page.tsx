@@ -1,4 +1,4 @@
-import { portalContent } from "@/features/portal-content/server";
+import { publishedContent } from "@/features/portal-content/server";
 import { PublishedContent } from "@/features/portal-content/PublishedContent";
 import { getLocalUser } from "@/features/local-auth/session";
 import type { Metadata } from "next";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "개인정보처리방침" };
 export const dynamic = "force-dynamic";
 
 export default async function PrivacyPage() {
-  const document = await (await portalContent()).published("/privacy"), local = await getLocalUser();
+  const document = await publishedContent("/privacy"), local = await getLocalUser();
   return (
     <>
       <PageHeader title={document.page.title} crumbs={[{ label: "개인정보처리방침" }]} />

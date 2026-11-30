@@ -10,7 +10,7 @@ import { parsePage } from "@/lib/format";
 import { listPublishedNotices } from "@/features/notices/queries";
 import { NoticeList } from "@/features/notices/components/NoticeList";
 import { NoticeSearch } from "@/features/notices/components/NoticeSearch";
-import { portalContent } from "@/features/portal-content/server";
+import { publishedContent } from "@/features/portal-content/server";
 import { PublishedContent } from "@/features/portal-content/PublishedContent";
 
 const PATH = "/community/notices";
@@ -23,7 +23,7 @@ export default async function NoticesPage({ searchParams }: Props) {
   const sp = await searchParams;
   const user = await getSessionUser(); // D-08 결정 전까지 로그인 필요 (비로그인은 안내 카드)
   const local = await getLocalUser();
-  const document = await (await portalContent()).published(PATH);
+  const document = await publishedContent(PATH);
 
   let content: React.ReactNode;
   if (local) {

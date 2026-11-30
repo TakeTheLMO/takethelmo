@@ -1,4 +1,4 @@
-import { portalContent } from "@/features/portal-content/server";
+import { publishedContent } from "@/features/portal-content/server";
 import { PublishedContent } from "@/features/portal-content/PublishedContent";
 import { getLocalUser } from "@/features/local-auth/session";
 import type { Metadata } from "next";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "이용약관" };
 export const dynamic = "force-dynamic";
 
 export default async function TermsPage() {
-  const document = await (await portalContent()).published("/terms"), local = await getLocalUser();
+  const document = await publishedContent("/terms"), local = await getLocalUser();
   return (
     <>
       <PageHeader title={document.page.title} crumbs={[{ label: "이용약관" }]} />

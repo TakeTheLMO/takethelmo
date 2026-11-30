@@ -10,7 +10,7 @@ import { getSessionUser } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { getLatestNotices } from "@/features/notices/queries";
 import type { NoticeListItem } from "@/features/notices/schema";
-import { portalContent } from "@/features/portal-content/server";
+import { publishedContent } from "@/features/portal-content/server";
 import { PublishedContent } from "@/features/portal-content/PublishedContent";
 
 const quickMenu = [
@@ -38,7 +38,7 @@ export default async function HomePage() {
   const institution = await getSessionUser();
   const local = await getLocalUser();
   const user = local || institution;
-  const document = await (await portalContent()).published("/portal");
+  const document = await publishedContent("/portal");
   // 공지사항은 로그인 사용자에게만 실제 데이터 (비로그인은 기존 빈 상태 유지 — 명세 3)
   const latestNotices = institution ? await getLatestNotices(5) : [];
 
